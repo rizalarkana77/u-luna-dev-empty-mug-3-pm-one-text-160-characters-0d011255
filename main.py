@@ -42,6 +42,8 @@ def validate(text: str) -> str:
     for beat in (TIMESTAMP, GREETING, GRIEVANCE, HOSTAGES, RANSOM):
         if beat not in text:
             raise ValueError(f"beat missing from text: {beat}")
+    if text != text.lower():
+        raise ValueError("a 3 PM mug texts in lowercase, not captions")
     if "refill me" not in text:
         raise ValueError("the mug must beg for a refill")
     if not text.endswith("they all walk free."):
